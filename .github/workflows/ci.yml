@@ -1,0 +1,71 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: "1.100.1"
+
+jobs:
+  pruefen:
+    strategy:
+      fail-fast: false
+      matrix:
+        # windows-2025 hat den Unterbau von Windows 11, windows-2022 steht Windows 10 am nächsten.
+        os: [windows-2022, windows-2025, ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Rust
+        run: |
+          rustup toolchain install ${{ env.RUST_VERSION }} --profile minimal --component clippy --component rustfmt
+          rustup default ${{ env.RUST_VERSION }}
+      - name: Systempakete (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev libssl-dev xvfb
+      - name: OpenSCAD (Windows)
+        if: runner.os == 'Windows'
+        run: choco install openscad --no-progress -y
+      - name: Oberfläche prüfen und bauen
+        working-directory: app
+        run: npm ci
+      - run: npm test
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Kern mit echtem OpenSCAD (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a cargo test -p halterwerk-core --locked
+      - name: Kern mit echtem OpenSCAD (Windows)
+        if: runner.os == 'Windows'
+        run: cargo test -p halterwerk-core --locked
+      - name: Programm bauen
+        working-directory: app
+        run: npx tauri build --debug --no-bundle
+      - name: Echte App fernsteuern (Windows)
+        if: runner.os == 'Windows'
+        working-directory: app
+        run: npm run e2e
+      - name: Echte App starten (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a dbus-run-session -- bash tests/linux-start.sh target/debug/halterwerk
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: bilder-${{ matrix.os }}
+          path: tests/e2e/ausgabe/
+          if-no-files-found: ignore

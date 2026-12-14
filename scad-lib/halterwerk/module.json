@@ -1,0 +1,76 @@
+[
+  {
+    "id": "u_halterung",
+    "titel": "U-Halterung",
+    "kurz": "Hält einen kantigen Gegenstand unter einer Platte, zum Beispiel eine Steckdosenleiste.",
+    "eignung": "Rechteckige Gegenstände unter Tischplatten oder an Wänden. Beide Enden bleiben offen. Für lange Gegenstände zwei oder mehr schmale Halterungen verwenden (stueckzahl), statt eine sehr tiefe.",
+    "druckhinweis": "Liegend drucken wie angezeigt, ohne Stützstrukturen. Die Schichten verlaufen dann günstig zur Last.",
+    "pflichtmasse": ["innen_breite", "innen_hoehe"],
+    "testfaelle": [
+      { "name": "Steckdosenleiste 60 x 40", "werte": {}, "masse": [109, 44.5, 30], "durchbrueche": 2 },
+      { "name": "klein ohne Verstärkung", "werte": { "innen_breite": 12, "innen_hoehe": 10, "verstaerkung": 0, "laschen_breite": 12, "schraube_d": 3, "tiefe": 12, "senkung": false }, "masse": [45, 14.5, 12], "durchbrueche": 2 },
+      { "name": "groß mit sechs Schrauben", "werte": { "innen_breite": 180, "innen_hoehe": 60, "tiefe": 90, "schrauben_je_seite": 3, "schraube_d": 5, "laschen_breite": 25, "laschen_dicke": 6, "spiel": 1 }, "masse": [240, 65, 90], "durchbrueche": 6 }
+    ]
+  },
+  {
+    "id": "geraetehalterung",
+    "titel": "Gerätehalterung",
+    "kurz": "U-Halterung mit Anschlag, Kabelöffnung und Lüftungsschlitzen, zum Beispiel für Netzwerk-Switch oder Netzteil.",
+    "eignung": "Elektrogeräte, die nicht durchrutschen dürfen oder Luft und Kabelzugang brauchen. Das Gerät wird von vorn eingeschoben; eine Seite ist durch die Rückwand geschlossen. Die tiefe ist die Druckhöhe und darf kleiner als das Gerät sein.",
+    "druckhinweis": "Mit der Rückwand auf dem Druckbett drucken, ohne Stützstrukturen.",
+    "pflichtmasse": ["geraet_breite", "geraet_hoehe"],
+    "testfaelle": [
+      { "name": "Standard", "werte": {}, "masse": [143, 33.5, 63], "durchbrueche": 9 },
+      { "name": "ohne Kabel und Lüftung", "werte": { "geraet_breite": 60, "geraet_hoehe": 20, "tiefe": 30, "kabel_breite": 0, "lueftungsschlitze": 0, "schrauben_je_seite": 1 }, "masse": [103, 23.5, 33], "durchbrueche": 2 }
+    ]
+  },
+  {
+    "id": "l_winkel",
+    "titel": "L-Winkel",
+    "kurz": "Verbindet zwei Flächen im rechten Winkel, auf Wunsch mit Langlöchern zum Ausrichten.",
+    "eignung": "Verbindungen und Auflagen über Eck. Mit langloch > 0 nachträglich justierbar. seitenwange versteift gegen Aufbiegen.",
+    "druckhinweis": "Auf der Seite liegend drucken wie angezeigt, ohne Stützstrukturen.",
+    "pflichtmasse": ["schenkel_a", "schenkel_b"],
+    "testfaelle": [
+      { "name": "Standard", "werte": {}, "masse": [50, 50, 30], "durchbrueche": 4 },
+      { "name": "Langloch und Wange", "werte": { "schenkel_a": 70, "schenkel_b": 40, "breite": 35, "seitenwange": true, "langloch": 10, "loecher_a": 2, "loecher_b": 1 }, "masse": [70, 40, 35], "durchbrueche": 3 },
+      { "name": "Wange mit krummer Wandstärke", "werte": { "schenkel_b": 40, "breite": 28, "wandstaerke": 3.4, "seitenwange": true, "senkung": false }, "masse": [50, 40, 28], "durchbrueche": 4 }
+    ]
+  },
+  {
+    "id": "klemme",
+    "titel": "Klemme",
+    "kurz": "Schelle für runde Gegenstände: Kabel, Kabelbündel oder Rohre.",
+    "eignung": "Runde Gegenstände an einer Fläche befestigen (Kabelhalter, Rohrschelle). Negatives spiel klemmt den Gegenstand fest.",
+    "druckhinweis": "Liegend drucken wie angezeigt, ohne Stützstrukturen.",
+    "pflichtmasse": ["durchmesser"],
+    "testfaelle": [
+      { "name": "Standard", "werte": {}, "masse": [56.5, 23.5, 15], "durchbrueche": 2 },
+      { "name": "dünnes Kabel", "werte": { "durchmesser": 7, "spiel": -0.3, "wandstaerke": 2.5, "laschen_dicke": 3.5, "schraube_d": 3, "laschen_breite": 11 }, "masse": [33.7, 9.2, 15], "durchbrueche": 2 }
+    ]
+  },
+  {
+    "id": "kabelkanal",
+    "titel": "Kabelkanal",
+    "kurz": "Offener Kanal mit Haltelippen, in den Kabel einfach eingelegt werden.",
+    "eignung": "Mehrere Kabel entlang einer Strecke führen. Wird durch den Boden verschraubt. Die Länge muss auf das Druckbett passen; für längere Strecken stueckzahl erhöhen.",
+    "druckhinweis": "Mit dem Boden auf dem Druckbett drucken, ohne Stützstrukturen.",
+    "pflichtmasse": ["laenge"],
+    "testfaelle": [
+      { "name": "Standard", "werte": {}, "masse": [150, 34.8, 29], "durchbrueche": 2 },
+      { "name": "ohne Lippen, Auslässe und Schrauben", "werte": { "laenge": 60, "lippe": 0, "auslaesse": 0, "schrauben": 0 }, "masse": [60, 34.8, 29], "durchbrueche": 0 }
+    ]
+  },
+  {
+    "id": "lasche_mit_senkbohrung",
+    "titel": "Lasche mit Senkbohrung",
+    "kurz": "Flache Befestigungsplatte mit Senkbohrungen oder Langlöchern.",
+    "eignung": "Flache Verbinder, Abdeck- und Unterlegplatten, einfache Halteplatten.",
+    "druckhinweis": "Flach auf dem Druckbett drucken, ohne Stützstrukturen.",
+    "pflichtmasse": ["laenge", "breite"],
+    "testfaelle": [
+      { "name": "Standard", "werte": {}, "masse": [60, 20, 5], "durchbrueche": 2 },
+      { "name": "Langloch, scharfe Kanten", "werte": { "laenge": 90, "breite": 25, "eckenradius": 0, "fase": 0, "bohrungen": 2, "langloch": 15, "schraube_d": 5 }, "masse": [90, 25, 5], "durchbrueche": 2 }
+    ]
+  }
+]

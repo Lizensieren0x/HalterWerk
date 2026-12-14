@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "geraete": [
+    {
+      "id": "fritzbox-7590-ax",
+      "hersteller": "FRITZ!",
+      "modell": "FRITZ!Box 7590 AX",
+      "breite_mm": 254,
+      "hoehe_mm": 63,
+      "tiefe_mm": 191,
+      "gewicht_g": null,
+      "kabelaustritt": null,
+      "max_leistung_w": null,
+      "max_umgebung_c": null,
+      "quelle": "https://fritz.com/produkte/fritzbox/fritzbox-7590-ax/details",
+      "bestaetigt": true
+    },
+    {
+      "id": "tp-link-tl-sg108",
+      "hersteller": "TP-Link",
+      "modell": "TL-SG108",
+      "breite_mm": 158,
+      "hoehe_mm": 25,
+      "tiefe_mm": 101,
+      "gewicht_g": null,
+      "kabelaustritt": null,
+      "max_leistung_w": 4.5,
+      "max_umgebung_c": 40,
+      "quelle": "https://www.tp-link.com/products/details/tl-sg108.html",
+      "bestaetigt": true
+    }
+  ]
+}

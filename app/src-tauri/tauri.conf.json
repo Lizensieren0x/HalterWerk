@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Halterwerk",
+  "version": "0.1.0",
+  "identifier": "de.halterwerk.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist",
+    "windows": { "staticVCRuntime": true }
+  },
+  "app": {
+    "windows": [
+      { "label": "main", "create": false, "title": "Halterwerk", "width": 1280, "height": 820, "minWidth": 960, "minHeight": 640 }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "deb", "appimage"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Utility",
+    "windows": { "nsis": { "languages": ["German"], "installMode": "currentUser" } },
+    "linux": { "deb": { "depends": ["libssl3", "libdbus-1-3"], "recommends": ["openscad"] } },
+    "shortDescription": "Druckfertige Halterungen per Beschreibung erstellen",
+    "copyright": "Halterwerk-Mitwirkende",
+    "resources": {
+      "../../scad-lib": "scad-lib",
+      "../../devices": "devices",
+      "../../prompts": "prompts",
+      "../../LICENSE": "LICENSE",
+      "../../THIRD_PARTY_LICENSES": "THIRD_PARTY_LICENSES"
+    }
+  }
+}

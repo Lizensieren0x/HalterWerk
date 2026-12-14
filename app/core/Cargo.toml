@@ -1,0 +1,26 @@
+[package]
+name = "halterwerk-core"
+description = "Kernlogik von Halterwerk: OpenSCAD, Mesh-Pruefung, KI-Pipeline, Rechner"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[features]
+default = ["http"]
+# Ohne "http" laesst sich der Kern ohne TLS-Systembibliotheken uebersetzen.
+http = ["dep:reqwest"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "fs", "io-util", "time", "macros", "rt-multi-thread", "net", "sync"] }
+tokio-util = "0.7"
+tempfile = "3"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"], optional = true }
+[[test]]
+name = "pipeline_echt"
+required-features = ["http"]
+
+[[test]]
+name = "ki_echt"
+required-features = ["http"]

@@ -1,0 +1,180 @@
+:root {
+  --grund: #eef2f3;
+  --flaeche: #ffffff;
+  --rand: #cfd9dc;
+  --text: #17272c;
+  --leise: #56686e;
+  --haupt: #174e5c;
+  --haupt-text: #ffffff;
+  --auswahl: #dcebee;
+  --gut: #1c6b43;
+  --gut-grund: #e3f3ea;
+  --gelb: #7a5200;
+  --gelb-grund: #fdf1d8;
+  --schlecht: #a3261d;
+  --schlecht-grund: #fbe8e6;
+  color-scheme: light;
+  font: 15px/1.5 "Segoe UI", "Noto Sans", Ubuntu, Cantarell, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--grund);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #12191c;
+    --flaeche: #1c262a;
+    --rand: #37464c;
+    --text: #e6edef;
+    --leise: #a3b4ba;
+    --haupt: #7cc4d4;
+    --haupt-text: #0c2329;
+    --auswahl: #26393f;
+    --gut: #8ad8ae;
+    --gut-grund: #1a3327;
+    --gelb: #f2cb7d;
+    --gelb-grund: #382c14;
+    --schlecht: #ffaaa2;
+    --schlecht-grund: #40201d;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+[hidden] { display: none !important; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+p { margin: 0 0 0.5rem; }
+small, .leise { color: var(--leise); }
+small { font-size: 0.85rem; }
+small.schlecht { color: var(--schlecht); }
+em { font-style: normal; color: var(--leise); font-size: 0.85rem; }
+.pfad { overflow-wrap: anywhere; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--haupt); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.haupt { background: var(--haupt); color: var(--haupt-text); border-color: var(--haupt); font-weight: 600; }
+button.leise { border-color: transparent; background: none; text-decoration: underline; }
+button.gefahr { background: var(--schlecht-grund); color: var(--schlecht); border-color: var(--schlecht); }
+:focus-visible { outline: 3px solid var(--haupt); outline-offset: 2px; }
+input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  width: 100%;
+}
+input[aria-invalid="true"] { border-color: var(--schlecht) !important; }
+textarea { resize: vertical; }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--haupt); }
+
+.app { display: grid; grid-template-columns: 190px 1fr; height: 100%; }
+nav { background: var(--flaeche); border-right: 1px solid var(--rand); padding: 1rem 0.6rem; display: flex; flex-direction: column; gap: 0.2rem; }
+nav button { text-align: left; border-color: transparent; background: none; }
+nav button[aria-current] { background: var(--auswahl); font-weight: 600; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--haupt); padding: 0 0.9rem; margin-bottom: 1rem; }
+main { overflow: auto; min-width: 0; display: flex; flex-direction: column; }
+.halter { flex: 1; min-height: 0; }
+.seiteninhalt { max-width: 900px; width: 100%; margin: 0 auto; padding: 1.75rem; }
+
+.karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 12px; padding: 1.1rem; margin-bottom: 1rem; }
+.kopf, .reihe { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.kopf { justify-content: space-between; }
+.reihe select { flex: 1; min-width: 200px; }
+.karte form { margin-top: 1rem; display: grid; gap: 0.5rem; justify-items: start; }
+.box { border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.6rem 0; overflow-wrap: anywhere; }
+.box > :last-child { margin-bottom: 0; }
+.box.fehler { background: var(--schlecht-grund); color: var(--schlecht); }
+.box.warnung, .ergebnis.warnung { background: var(--gelb-grund); color: var(--gelb); }
+.box.gut { background: var(--gut-grund); color: var(--gut); }
+.box small { color: inherit; }
+.box button { color: var(--text); }
+.box.oben { margin: 1rem 1.75rem 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; max-height: 240px; overflow: auto; margin: 0.4rem 0 0; }
+summary { cursor: pointer; padding: 0.3rem 0; }
+.marke { color: var(--leise); font-size: 0.85rem; }
+.marke.gelb { color: var(--gelb); background: var(--gelb-grund); border-radius: 6px; padding: 0.1rem 0.4rem; }
+
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+.kachel { display: grid; grid-template-columns: 56px 1fr; column-gap: 0.8rem; text-align: left; padding: 0.9rem; border-radius: 12px; align-content: start; }
+.kachel svg { grid-row: span 2; width: 56px; fill: none; stroke: var(--haupt); stroke-width: 4; stroke-linejoin: round; }
+.kachel span { color: var(--leise); font-size: 0.88rem; }
+
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.4rem 1rem; width: 100%; }
+.feld { margin-bottom: 0.6rem; width: 100%; }
+.feld label, .mass label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.2rem; }
+.eingabe { display: flex; align-items: center; gap: 0.4rem; }
+.eingabe.schmal { width: 110px; flex: none; }
+.eingabe.schmal input { text-align: right; }
+.einheit { color: var(--leise); font-size: 0.88rem; }
+.schalter { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0; }
+.schalter input[type="number"] { width: 80px; }
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste .karte { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.liste .karte p { margin: 0; color: var(--leise); }
+.liste .karte .reihe { flex: none; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0.4rem 0; }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.leiste { position: sticky; bottom: 0; background: var(--grund); border-top: 1px solid var(--rand); padding: 0.7rem 0; margin-bottom: -1.75rem; }
+
+.werkstatt { display: grid; grid-template-columns: minmax(220px, 300px) minmax(240px, 1fr) minmax(290px, 350px); height: 100%; min-height: 0; }
+.gespraech, .seite { background: var(--flaeche); display: flex; flex-direction: column; min-height: 0; padding: 0.8rem; }
+.gespraech { border-right: 1px solid var(--rand); }
+.seite { border-left: 1px solid var(--rand); padding: 0; }
+input.projektname { font-weight: 600; border-color: transparent !important; padding-left: 0.3rem; margin-bottom: 0.3rem; }
+input.projektname:hover { border-color: var(--rand) !important; }
+.verlauf { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.4rem 0; }
+.beitrag { white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 12px; padding: 0.6rem 0.8rem; margin: 0; max-width: 94%; }
+.beitrag.nutzer { background: var(--auswahl); align-self: flex-end; }
+.beitrag.ki { background: var(--grund); align-self: flex-start; }
+.gespraech form { display: grid; gap: 0.5rem; }
+.mitte { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.vorschau { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.leinwand { position: absolute; inset: 0; transition: opacity 0.2s; }
+.leinwand canvas { display: block; }
+.leinwand.veraltet { opacity: 0.35; }
+.einpassen { position: absolute; top: 0.8rem; right: 0.8rem; font-size: 0.85rem; }
+.platzhalter { color: var(--leise); text-align: center; margin: auto; }
+.mitte .platzhalter { position: absolute; inset: 45% 0 auto; }
+.statusleiste { display: flex; align-items: center; gap: 0.6rem; min-height: 3.2rem; padding: 0.5rem 1rem; background: var(--flaeche); border-top: 1px solid var(--rand); }
+.statusleiste .masse, .statusleiste button { margin-left: auto; }
+.statusleiste .masse { color: var(--leise); font-variant-numeric: tabular-nums; }
+.punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.punkt.gut { background: var(--gut); }
+.punkt.schlecht { background: var(--schlecht); }
+.kreisel { width: 16px; height: 16px; border: 3px solid var(--rand); border-top-color: var(--haupt); border-radius: 50%; animation: dreh 0.9s linear infinite; }
+@keyframes dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .kreisel { animation-duration: 4s; } .leinwand { transition: none; } }
+
+.tabs { display: flex; border-bottom: 1px solid var(--rand); }
+.tabs button { flex: 1; border: 0; border-radius: 0; background: none; padding: 0.7rem 0.3rem; border-bottom: 3px solid transparent; }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--haupt); font-weight: 600; }
+.tabinhalt[inert] { opacity: 0.5; }
+.tabinhalt { overflow: auto; flex: 1; padding: 0.9rem; }
+fieldset { border: 0; border-bottom: 1px solid var(--rand); margin: 0 0 0.9rem; padding: 0 0 0.7rem; min-width: 0; }
+legend { font-weight: 700; color: var(--haupt); padding: 0; margin-bottom: 0.4rem; }
+.mass { margin-bottom: 0.6rem; }
+.mass label { font-weight: 400; }
+.regler { display: flex; gap: 0.6rem; align-items: center; }
+.regler input[type="range"] { flex: 1; min-width: 0; }
+.stufen { list-style: none; margin: 0; padding: 0; }
+.stufen li { display: flex; gap: 0.7rem; margin-bottom: 0.9rem; }
+.stufen p { margin: 0.1rem 0 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.zeichen { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; background: var(--grund); color: var(--leise); }
+.ok .zeichen { background: var(--gut-grund); color: var(--gut); }
+.warnung .zeichen { background: var(--gelb-grund); color: var(--gelb); }
+.stufen .fehler .zeichen { background: var(--schlecht-grund); color: var(--schlecht); }
+.materialien { display: grid; gap: 0.4rem; margin-bottom: 0.4rem; }
+.material { display: flex; gap: 0.5rem; border: 1px solid var(--rand); border-radius: 8px; padding: 0.5rem 0.6rem; align-items: baseline; }
+.material small { display: block; }
+.material.grenzwertig em { color: var(--gelb); }
+.material.ungeeignet em { color: var(--schlecht); }
+textarea.code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 0.8rem; height: 46vh; white-space: pre; margin-bottom: 0.5rem; }
